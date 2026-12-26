@@ -1,5 +1,5 @@
 import os
-os.chdir(os.path.dirname(os.path.abspath(_file_)))
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import base64
 import time
 import joblib
