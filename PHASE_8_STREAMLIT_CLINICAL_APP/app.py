@@ -1,12 +1,12 @@
 import os
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(os.path.dirname(os.path.abspath(_file_)))
 import base64
 import time
 import joblib
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="AnesthAI Clinical System", page_icon="AnesthAI_icon.png", layout="wide")
+st.set_page_config(page_title="AnesthAI Clinical System", page_icon="logo.jpg", layout="wide")
 
 if "started" not in st.session_state:
     st.session_state.started = False
@@ -171,7 +171,7 @@ else:
             all_pos = sorted(df_master['patient_position'].unique())
             surgical_site = st.selectbox("Surgical Site", all_sites, index=all_sites.index(matched_row['surgical_site']))
             patient_position = st.selectbox("Position", all_pos, index=all_pos.index(matched_row['patient_position']))
-            SURGERY_CATALOG = {
+             SURGERY_CATALOG = {
     "General Surgery": [
         "Appendectomy", "Hernia Repair", "Laparoscopic Cholecystectomy",
         "Gastrectomy", "Colectomy / Bowel Resection", "Mastectomy",
@@ -351,20 +351,22 @@ col_p1, col_p2, col_p3 = st.columns(3)
 col_p1.metric("Anatomical Space / Route", protocol["space"])
 col_p2.metric("Needle / Access Gauge", protocol["needle"])
 col_p3.write(f"**Protocol Drug & Dosage:**\n{protocol['drug_dose']}")
-                   
-surgery_duration_min = st.slider("Expected Duration (mins)", 30, 420, int(matched_row['surgery_duration_min']), step=10)
-mallampati_score = st.selectbox("Mallampati Score", [1, 2, 3, 4])
-tmd_cm = st.number_input("Thyromental Distance (cm)", 4.0, 9.0, 6.8)
-neck_circ_cm = st.number_input("Neck Circumference (cm)", 25.0, 55.0, 37.0)
-mets_score = st.slider("METs Functional Capacity", 1, 10, 6)
-ecg_status = st.selectbox("ECG Status", ["Normal", "Abnormal"])
-ecg_abn = "None" if ecg_status == "Normal" else st.selectbox("ECG Finding", ["ST-T Changes", "LVH", "Atrial Fibrillation", "Sinus Bradycardia"])
-comorbidities = st.selectbox("Comorbidities", ["None", "HTN", "Diabetes", "Asthma", "Cardiac", "Thyroid"])
-drug_allergy = st.selectbox("Known Drug Allergy", ["None", "Penicillin", "Eggs/Soy", "Lignocaine_Allergy", "Sulfa"])
-prev_surg = st.selectbox("Previous Surgery", ["None", "Appendicectomy", "C-Section", "PONV", "Laparoscopy"])
-prev_drug = st.selectbox("Current Medications", ["None", "Antihypertensives", "Metformin", "Anticoagulants", "Inhalers"])
-st.divider()
-if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", use_container_width=True):
+   
+
+            surgery_duration_min = st.slider("Expected Duration (mins)", 30, 420, int(matched_row['surgery_duration_min']), step=10)
+            mallampati_score = st.selectbox("Mallampati Score", [1, 2, 3, 4])
+            tmd_cm = st.number_input("Thyromental Distance (cm)", 4.0, 9.0, 6.8)
+            neck_circ_cm = st.number_input("Neck Circumference (cm)", 25.0, 55.0, 37.0)
+            mets_score = st.slider("METs Functional Capacity", 1, 10, 6)
+            ecg_status = st.selectbox("ECG Status", ["Normal", "Abnormal"])
+            ecg_abn = "None" if ecg_status == "Normal" else st.selectbox("ECG Finding", ["ST-T Changes", "LVH", "Atrial Fibrillation", "Sinus Bradycardia"])
+            comorbidities = st.selectbox("Comorbidities", ["None", "HTN", "Diabetes", "Asthma", "Cardiac", "Thyroid"])
+            drug_allergy = st.selectbox("Known Drug Allergy", ["None", "Penicillin", "Eggs/Soy", "Lignocaine_Allergy", "Sulfa"])
+            prev_surg = st.selectbox("Previous Surgery", ["None", "Appendicectomy", "C-Section", "PONV", "Laparoscopy"])
+            prev_drug = st.selectbox("Current Medications", ["None", "Antihypertensives", "Metformin", "Anticoagulants", "Inhalers"])
+
+        st.divider()
+        if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", use_container_width=True):
             with st.spinner("Running 99.67% XGBoost Clinical Engine & Safety Guardrails..."):
                 time.sleep(0.5)
                 user_df = pd.DataFrame([{
@@ -453,28 +455,28 @@ if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", 
             
 
 
- with tab2:
+
+
+
+    with tab2:
         st.subheader("📈 Real-Time Intra-Operative Vitals & Clinical Event Timeline")
         selected_pt = st.selectbox("Select Patient Case ID to Inspect Intra-Op Monitor:", df_master['patient_id'].head(250))
 
         pt_info = df_master[df_master['patient_id'] == selected_pt].iloc[0]
-        pt_time = df_time[df_time['patient_id'] == selected_pt].copy()
+        pt_time = df_timeline[df_timeline['patient_id'] == selected_pt].copy()
 
-        st.info(f"**Patient:** `{selected_pt}` | **Age/Sex:** `{pt_info['age']}` / `{pt_info['sex']}` | **Surgery:** `{pt_info['surgery_name']}` | **Technique:** `{pt_info['anesthesia_type']}`")
+        st.info(f"**Patient:** `{selected_pt}` | **Age/Sex:** `{pt_info['age']} / {pt_info['sex']}` | **Surgery:** `{pt_info['surgery_name']}` | **Technique:** `{pt_info['anesthesia_type']}` | **Primary Drug:** `{pt_info['primary_induction_drug'] if pt_info['primary_induction_drug'] != 'None' else pt_info['spinal_drug']}`")
 
-        st.line_chart(pt_time.set_index('time_min')[['intraop_sbp', 'mean_arterial_pressure_map', 'intraop_hr', 'intraop_spo2', 'bis_index']], height=300)
+        st.line_chart(pt_time.set_index('time_min')[['intraop_sbp', 'mean_arterial_pressure_map', 'intraop_hr', 'intraop_spo2', 'bis_index']], height=360)
 
-        st.markdown("#### ⏱️ 5-Minute Clinical Event & Monitor Alarm Log")
+        st.markdown("#### 🕒 5-Minute Clinical Event & Monitor Alarm Log")
         st.dataframe(
-            pt_time[['timestamp', 'time_min', 'surgical_phase', 'intraop_sbp', 'intraop_dbp', 'intraop_hr', 'intraop_spo2', 'etco2_mmhg', 'bis_index', 'clinical_event']],
+            pt_time[['timestamp', 'time_min', 'surgical_phase', 'intraop_sbp', 'intraop_dbp', 'intraop_hr', 'intraop_spo2', 'etco2_mmhg', 'bis_index', 'clinical_event_marker', 'monitor_alarm_status']],
             use_container_width=True,
             hide_index=True
         )
 
-
-
-            
-            with tab3:
+    with tab3:
         st.subheader("📊 Clinical Dataset & Model Performance Overview")
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Total Patient Records", "6,000", "84 Clinical Features")
@@ -490,8 +492,7 @@ if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", 
             st.markdown("**Surgery Specialty Distribution**")
             st.bar_chart(df_master['surgery_type'].value_counts())
 
-            st.divider()
-            st.caption("⚕️ Clinical Anesthesiology & Healthcare Data Science Project | In-memory session processing only.")
-
+    st.divider()
+    st.caption("⚕️ Clinical Anesthesiology & Healthcare Data Science Project | In-memory session processing only.")
 
 
