@@ -1,42 +1,17 @@
-# ANAESTHESIA-OPTIMIZATION-USING-MACHINE LEARNING
-🩺 Data-driven clinical insights for Anaesthesia Optimization| Analyzing pre-operative patient findings through Python, Statistics, SQL, and interactive Tableau dashboards.
-# 🗺️ Project Roadmap:
+ANESTHESIA-OPTIMIZATION-USING-MACHINE-LEARNING:
 
-🩺 AnesthAI: Perioperative Anesthesia Optimization & Real-Time Vitals CDSS
+🩺 End-to-End Clinical AI & Perioperative Anesthesia Optimization | Powered by SNUH VitalDB (6,000 Cases), Python, SQL, Tableau, Multi-Output XGBoost (99.67% Accuracy), and a Live Streamlit CDSS.
+🌐 Live Clinical Web App: Launch AnesthAI Clinical System
 
+🗺️ Project Roadmap:
 
-
-
-End-to-End Clinical Data Science & Machine Learning Platform — Built on Seoul National University Hospital (SNUH VitalDB) perioperative physiology data, combining statistical modeling, SQL, Tableau, Multi-Output XGBoost (47 targets), and a live Operating Room Clinical Decision Support System.
-
-🌐 Live Clinical Web Application
-
-👉 Open Live System: https://anesthai-clinical-system.streamlit.app
-
-🗂️ Interactive Project Roadmap (Click Any Phase to Explore)
-
-
-Phase Module & Clinical Focus Key Technologies Direct Link
-Phase 1
- Foundations of Data Science, HIPAA Privacy & Blueprint Clinical Governance, Data Architecture 📂 Open Phase 1
-Phase 2
- Data Cleaning & Exploratory Data Analysis (EDA) Python, Pandas, NumPy, Seaborn 📂 Open Phase 2
-Phase 3
- Statistical Modeling & Hypothesis Testing SciPy, Statsmodels, Correlation Analysis 📂 Open Phase 3
-Phase 4
- Database Management & Clinical Insights (SQL) Relational SQL, Cohort Stratification 📂 Open Phase 4
-Phase 5
- Interactive Hospital Data Visualization Tableau Dashboards, KPIs 📂 Open Phase 5
-Phase 6
- Perioperative Pharmacokinetic Regression Analysis Weight-Adjusted Dosing, 4-2-1 Fluids Upcoming
-Phase 7
- Multi-Output Machine Learning Engine (99.67% Acc) Dual XGBoost (47 Targets + Vitals Alarm) Upcoming
-Phase 8
- Live Clinical Decision Support System (CDSS) Streamlit Cloud, Real-Time Guardrails 🚀 Open Phase 8 App
-
-🗂️ Interactive Project Roadmap (Click Any Phase to Explore)Export to Sheets
-
-🛡️ Clinical Governance & Safety
-
-• HIPAA Safe Harbor Aligned: Zero storage of Protected Health Information (PHI); all inference executes strictly in volatile memory using de-identified case codes.
-• Clinical Disclaimer: Developed for healthcare data science research and clinical decision-support simulation; not a substitute for certified anesthesiologist judgment.
+"From foundational clinical data science to a live Operating Room AI co-pilot — translating perioperative physiology into precision anesthesia and real-time patient safety."
+This project is structured into eight progressive phases:
+• **Phase 1: Clinical Data Governance, HIPAA Privacy & Project Blueprint (SNUH VitalDB Architecture)
+• **Phase 2: Perioperative Data Wrangling & Exploratory Data Analysis (Python, Pandas & Physiological Profiling)
+• **Phase 3: Inferential Statistics & Clinical Hypothesis Testing (Hemodynamic & ASA Risk Validation)
+• **Phase 4: Clinical Database Engineering & Cohort Analytics (Relational SQL & Drug Stratification)
+• **Phase 5: Executive Healthcare Analytics & Interactive Dashboards (Tableau Clinical Visualization)
+• **Phase 6: Pharmacokinetic Regression & Dosage Optimization Modeling (Weight-Adjusted Induction & 4-2-1 Fluids)
+• **Phase 7: Multi-Output Clinical Machine Learning Engine (Dual XGBoost — 99.67% Accuracy across 47 Perioperative Targets)
+• **Phase 8: Production Deployment — AnesthAI Live Clinical Decision Support System — 👉 Launch Live AnesthAI App
