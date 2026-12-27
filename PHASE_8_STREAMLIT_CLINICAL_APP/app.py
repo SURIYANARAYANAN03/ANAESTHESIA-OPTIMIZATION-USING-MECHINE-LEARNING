@@ -456,7 +456,7 @@ if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", 
 
 
 
-        with tab2:
+            with tab2:
         st.subheader("📈 Real-Time Intra-Operative Vitals & Clinical Event Timeline")
         selected_pt = st.selectbox("Select Patient Case ID to Inspect Intra-Op Monitor:", df_master['patient_id'].head(250))
 
@@ -474,7 +474,7 @@ if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", 
             hide_index=True
         )
 
-        with tab3:
+            with tab3:
         st.subheader("📊 Clinical Dataset & Model Performance Overview")
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Total Patient Records", "6,000", "84 Clinical Features")
@@ -490,8 +490,8 @@ if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", 
             st.markdown("**Surgery Specialty Distribution**")
             st.bar_chart(df_master['surgery_type'].value_counts())
 
-        st.divider()
-        st.caption("⚕️ Clinical Anesthesiology & Healthcare Data Science Project | In-memory session processing only.")
+            st.divider()
+            st.caption("⚕️ Clinical Anesthesiology & Healthcare Data Science Project | In-memory session processing only.")
 
 
 
