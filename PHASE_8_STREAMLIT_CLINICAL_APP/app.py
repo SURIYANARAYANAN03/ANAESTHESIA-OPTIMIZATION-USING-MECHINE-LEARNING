@@ -474,7 +474,7 @@ with tab2:
             hide_index=True
         )
 
-    with tab3:
+with tab3:
         st.subheader("📊 Clinical Dataset & Model Performance Overview")
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Total Patient Records", "6,000", "84 Clinical Features")
