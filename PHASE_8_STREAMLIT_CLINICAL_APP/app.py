@@ -6,7 +6,7 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="AnesthAI Clinical System", page_icon="logo.jpg", layout="wide")
+st.set_page_config(page_title="AnesthAI Clinical System", page_icon="AnesthAI_icon.png", layout="wide")
 
 if "started" not in st.session_state:
     st.session_state.started = False
