@@ -363,9 +363,8 @@ comorbidities = st.selectbox("Comorbidities", ["None", "HTN", "Diabetes", "Asthm
 drug_allergy = st.selectbox("Known Drug Allergy", ["None", "Penicillin", "Eggs/Soy", "Lignocaine_Allergy", "Sulfa"])
 prev_surg = st.selectbox("Previous Surgery", ["None", "Appendicectomy", "C-Section", "PONV", "Laparoscopy"])
 prev_drug = st.selectbox("Current Medications", ["None", "Antihypertensives", "Metformin", "Anticoagulants", "Inhalers"])
-
-        st.divider()
-        if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", use_container_width=True):
+st.divider()
+if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", use_container_width=True):
             with st.spinner("Running 99.67% XGBoost Clinical Engine & Safety Guardrails..."):
                 time.sleep(0.5)
                 user_df = pd.DataFrame([{
