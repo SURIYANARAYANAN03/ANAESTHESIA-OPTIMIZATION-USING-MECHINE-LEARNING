@@ -490,8 +490,8 @@ with tab3:
             st.markdown("**Surgery Specialty Distribution**")
             st.bar_chart(df_master['surgery_type'].value_counts())
 
-    st.divider()
-    st.caption("⚕️ Clinical Anesthesiology & Healthcare Data Science Project | In-memory session processing only.")
+st.divider()
+st.caption("⚕️ Clinical Anesthesiology & Healthcare Data Science Project | In-memory session processing only.")
 
 
 
