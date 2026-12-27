@@ -453,27 +453,27 @@ if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", 
             
 
 
-
-
-
-            with tab2:
-         st.subheader("📈 Real-Time Intra-Operative Vitals & Clinical Event Timeline")
-         selected_pt = st.selectbox("Select Patient Case ID to Inspect Intra-Op Monitor:", df_master['patient_id'].head(250))
+ with tab2:
+        st.subheader("📈 Real-Time Intra-Operative Vitals & Clinical Event Timeline")
+        selected_pt = st.selectbox("Select Patient Case ID to Inspect Intra-Op Monitor:", df_master['patient_id'].head(250))
 
         pt_info = df_master[df_master['patient_id'] == selected_pt].iloc[0]
-        pt_time = df_timeline[df_timeline['patient_id'] == selected_pt].copy()
+        pt_time = df_time[df_time['patient_id'] == selected_pt].copy()
 
-        st.info(f"**Patient:** `{selected_pt}` | **Age/Sex:** `{pt_info['age']} / {pt_info['sex']}` | **Surgery:** `{pt_info['surgery_name']}` | **Technique:** `{pt_info['anesthesia_type']}` | **Primary Drug:** `{pt_info['primary_induction_drug'] if pt_info['primary_induction_drug'] != 'None' else pt_info['spinal_drug']}`")
+        st.info(f"**Patient:** `{selected_pt}` | **Age/Sex:** `{pt_info['age']}` / `{pt_info['sex']}` | **Surgery:** `{pt_info['surgery_name']}` | **Technique:** `{pt_info['anesthesia_type']}`")
 
-        st.line_chart(pt_time.set_index('time_min')[['intraop_sbp', 'mean_arterial_pressure_map', 'intraop_hr', 'intraop_spo2', 'bis_index']], height=360)
+        st.line_chart(pt_time.set_index('time_min')[['intraop_sbp', 'mean_arterial_pressure_map', 'intraop_hr', 'intraop_spo2', 'bis_index']], height=300)
 
-        st.markdown("#### 🕒 5-Minute Clinical Event & Monitor Alarm Log")
+        st.markdown("#### ⏱️ 5-Minute Clinical Event & Monitor Alarm Log")
         st.dataframe(
-            pt_time[['timestamp', 'time_min', 'surgical_phase', 'intraop_sbp', 'intraop_dbp', 'intraop_hr', 'intraop_spo2', 'etco2_mmhg', 'bis_index', 'clinical_event_marker', 'monitor_alarm_status']],
+            pt_time[['timestamp', 'time_min', 'surgical_phase', 'intraop_sbp', 'intraop_dbp', 'intraop_hr', 'intraop_spo2', 'etco2_mmhg', 'bis_index', 'clinical_event']],
             use_container_width=True,
             hide_index=True
         )
 
+
+
+            
             with tab3:
         st.subheader("📊 Clinical Dataset & Model Performance Overview")
         m1, m2, m3, m4 = st.columns(4)
