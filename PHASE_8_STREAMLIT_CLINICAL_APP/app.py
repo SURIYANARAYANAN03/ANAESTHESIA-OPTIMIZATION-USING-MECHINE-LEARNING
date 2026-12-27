@@ -232,32 +232,32 @@ else:
     
     col_c1, col_c2 = st.columns(2)
     with col_c1:
-    surgery_duration_hrs = st.number_input("Expected Surgery Duration (Hours)", min_value=0.25, max_value=12.0, value=1.5, step=0.25)
+        surgery_duration_hrs = st.number_input("Expected Surgery Duration (Hours)", min_value=0.25, max_value=12.0, value=1.5, step=0.25)
     platelets_low = st.checkbox("Low Platelets (< 75,000 /µL) or on Anticoagulants")
     with col_c2:
-    is_emergency = st.checkbox("Emergency / Fetal Distress / Severe Hemorrhage")
-    severe_cardiac_resp = st.checkbox("Severe Cardiac / Respiratory Comorbidity (e.g., Severe AS, COPD)")
+        is_emergency = st.checkbox("Emergency / Fetal Distress / Severe Hemorrhage")
+        severe_cardiac_resp = st.checkbox("Severe Cardiac / Respiratory Comorbidity (e.g., Severe AS, COPD)")
     
-    def map_to_model_category(dept, proc):
-    if dept in ["Cardiothoracic Surgery", "Neurosurgery", "Trauma & Emergency"]:
-        return "CABG"
-    elif dept in ["Orthopedics", "Obstetrics & Gynecology (OB/GYN)", "Urology", "Vascular Surgery"]:
-        return "Hernia Repair"
-    else:
-        return "Appendectomy"
+        def map_to_model_category(dept, proc):
+        if dept in ["Cardiothoracic Surgery", "Neurosurgery", "Trauma & Emergency"]:
+            return "CABG"
+        elif dept in ["Orthopedics", "Obstetrics & Gynecology (OB/GYN)", "Urology", "Vascular Surgery"]:
+            return "Hernia Repair"
+        else:
+            return "Appendectomy"
     
     model_surgery_input = map_to_model_category(selected_dept, selected_proc)
     
     def get_clinical_anesthesia_protocol(dept, proc, age, weight, duration, low_plt, emergency, high_risk):
-    if dept == "Pediatrics" or age < 16:
-        caudal_vol = round(min(weight * 0.75, 20.0), 1)
-        return {
-            "technique": "General Anesthesia (GA) + Caudal Epidural Block",
-            "reason": "Pediatric airway control & multimodal perioperative analgesia.",
-            "drug_dose": f"Induction: Propofol 2-3 mg/kg or Sevoflurane | Caudal: 0.25% Bupivacaine {caudal_vol} mL (0.5-1.0 mL/kg, Max 20 mL)",
-            "space": "Sacral Hiatus (for Caudal Analgesia)",
-            "needle": "22G / 24G Short-Bevel Caudal Needle or IV Cannula"
-        }
+        if dept == "Pediatrics" or age < 16:
+            caudal_vol = round(min(weight * 0.75, 20.0), 1)
+            return {
+                "technique": "General Anesthesia (GA) + Caudal Epidural Block",
+                "reason": "Pediatric airway control & multimodal perioperative analgesia.",
+                "drug_dose": f"Induction: Propofol 2-3 mg/kg or Sevoflurane | Caudal: 0.25% Bupivacaine {caudal_vol} mL (0.5-1.0 mL/kg, Max 20 mL)",
+                "space": "Sacral Hiatus (for Caudal Analgesia)",
+                "needle": "22G / 24G Short-Bevel Caudal Needle or IV Cannula"
+            }
     
     if dept == "NORA (Non-OR Anesthesia)" or "TIVA" in proc:
         return {
