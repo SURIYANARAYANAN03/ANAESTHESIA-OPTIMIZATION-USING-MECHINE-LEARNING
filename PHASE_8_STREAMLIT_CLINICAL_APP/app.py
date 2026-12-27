@@ -239,12 +239,12 @@ else:
         severe_cardiac_resp = st.checkbox("Severe Cardiac / Respiratory Comorbidity (e.g., Severe AS, COPD)")
     
         def map_to_model_category(dept, proc):
-        if dept in ["Cardiothoracic Surgery", "Neurosurgery", "Trauma & Emergency"]:
-            return "CABG"
-        elif dept in ["Orthopedics", "Obstetrics & Gynecology (OB/GYN)", "Urology", "Vascular Surgery"]:
-            return "Hernia Repair"
-        else:
-            return "Appendectomy"
+            if dept in ["Cardiothoracic Surgery", "Neurosurgery", "Trauma & Emergency"]:
+                return "CABG"
+            elif dept in ["Orthopedics", "Obstetrics & Gynecology (OB/GYN)", "Urology", "Vascular Surgery"]:
+                return "Hernia Repair"
+            else:
+                return "Appendectomy"
     
     model_surgery_input = map_to_model_category(selected_dept, selected_proc)
     
