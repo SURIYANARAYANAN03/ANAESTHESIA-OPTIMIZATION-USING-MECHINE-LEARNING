@@ -171,7 +171,7 @@ else:
             all_pos = sorted(df_master['patient_position'].unique())
             surgical_site = st.selectbox("Surgical Site", all_sites, index=all_sites.index(matched_row['surgical_site']))
             patient_position = st.selectbox("Position", all_pos, index=all_pos.index(matched_row['patient_position']))
-             SURGERY_CATALOG = {
+            SURGERY_CATALOG = {
     "General Surgery": [
         "Appendectomy", "Hernia Repair", "Laparoscopic Cholecystectomy",
         "Gastrectomy", "Colectomy / Bowel Resection", "Mastectomy",
@@ -225,30 +225,30 @@ else:
         "ECT (Electroconvulsive Therapy - TIVA)", "ERCP / Therapeutic Endoscopy",
         "Pediatric MRI / CT Sedation", "Cardiac Catheterization / Angioplasty"
     ]
-}
-
-selected_dept = st.selectbox("Select Surgical Department", list(SURGERY_CATALOG.keys()))
-selected_proc = st.selectbox("Select Surgical Procedure", SURGERY_CATALOG[selected_dept])
-
-col_c1, col_c2 = st.columns(2)
-with col_c1:
+    }
+    
+    selected_dept = st.selectbox("Select Surgical Department", list(SURGERY_CATALOG.keys()))
+    selected_proc = st.selectbox("Select Surgical Procedure", SURGERY_CATALOG[selected_dept])
+    
+    col_c1, col_c2 = st.columns(2)
+    with col_c1:
     surgery_duration_hrs = st.number_input("Expected Surgery Duration (Hours)", min_value=0.25, max_value=12.0, value=1.5, step=0.25)
     platelets_low = st.checkbox("Low Platelets (< 75,000 /µL) or on Anticoagulants")
-with col_c2:
+    with col_c2:
     is_emergency = st.checkbox("Emergency / Fetal Distress / Severe Hemorrhage")
     severe_cardiac_resp = st.checkbox("Severe Cardiac / Respiratory Comorbidity (e.g., Severe AS, COPD)")
-
-def map_to_model_category(dept, proc):
+    
+    def map_to_model_category(dept, proc):
     if dept in ["Cardiothoracic Surgery", "Neurosurgery", "Trauma & Emergency"]:
         return "CABG"
     elif dept in ["Orthopedics", "Obstetrics & Gynecology (OB/GYN)", "Urology", "Vascular Surgery"]:
         return "Hernia Repair"
     else:
         return "Appendectomy"
-
-model_surgery_input = map_to_model_category(selected_dept, selected_proc)
-
-def get_clinical_anesthesia_protocol(dept, proc, age, weight, duration, low_plt, emergency, high_risk):
+    
+    model_surgery_input = map_to_model_category(selected_dept, selected_proc)
+    
+    def get_clinical_anesthesia_protocol(dept, proc, age, weight, duration, low_plt, emergency, high_risk):
     if dept == "Pediatrics" or age < 16:
         caudal_vol = round(min(weight * 0.75, 20.0), 1)
         return {
@@ -258,7 +258,7 @@ def get_clinical_anesthesia_protocol(dept, proc, age, weight, duration, low_plt,
             "space": "Sacral Hiatus (for Caudal Analgesia)",
             "needle": "22G / 24G Short-Bevel Caudal Needle or IV Cannula"
         }
-
+    
     if dept == "NORA (Non-OR Anesthesia)" or "TIVA" in proc:
         return {
             "technique": "Total Intravenous Anesthesia (TIVA) / Monitored Anesthesia Care (MAC)",
@@ -267,7 +267,7 @@ def get_clinical_anesthesia_protocol(dept, proc, age, weight, duration, low_plt,
             "space": "Not Applicable (Intravenous Route)",
             "needle": "18G / 20G Peripheral IV Cannula"
         }
-
+    
     if proc == "LSCS (Cesarean Section)":
         if low_plt or emergency:
             return {
@@ -285,7 +285,7 @@ def get_clinical_anesthesia_protocol(dept, proc, age, weight, duration, low_plt,
                 "space": "L3–L4 or L4–L5 Intervertebral Space (with 15° Left Lateral Tilt)",
                 "needle": "25G / 26G / 27G Whitacre (Pencil-Point) or Quincke Spinal Needle"
             }
-
+    
     if "Upper Limb" in proc or "AV Fistula" in proc:
         return {
             "technique": "Regional Nerve Block (Brachial Plexus Block - Ultrasound Guided)",
@@ -294,10 +294,10 @@ def get_clinical_anesthesia_protocol(dept, proc, age, weight, duration, low_plt,
             "space": "Supraclavicular / Infraclavicular / Axillary Brachial Plexus Sheath",
             "needle": "22G 50mm Insulated Echogenic Nerve Block Needle"
         }
-
+    
     lower_body_depts = ["Orthopedics", "Obstetrics & Gynecology (OB/GYN)", "Urology", "Vascular Surgery"]
     lower_body_general = ["Hernia Repair", "Appendectomy", "Hemorrhoidectomy / Fistulectomy"]
-
+    
     if (dept in lower_body_depts or proc in lower_body_general) and "Laparoscopic" not in proc and "Carotid" not in proc and "AAA" not in proc:
         if low_plt or emergency:
             return {
@@ -323,7 +323,7 @@ def get_clinical_anesthesia_protocol(dept, proc, age, weight, duration, low_plt,
                 "space": "L3–L4 or L4–L5 Intervertebral Space",
                 "needle": "25G / 26G / 27G Quincke or Whitacre Spinal Needle"
             }
-
+    
     return {
         "technique": "General Anesthesia (GA) with Controlled Ventilation",
         "reason": "Anatomical site (Head/Neck/Thorax/Upper Abdomen/Laparoscopy) requires secured airway and muscle relaxation.",
@@ -331,8 +331,8 @@ def get_clinical_anesthesia_protocol(dept, proc, age, weight, duration, low_plt,
         "space": "Not Applicable (Endotracheal Tube - ETT)",
         "needle": "18G / 20G IV Cannula (+ Arterial Line if Major/Cardiac/Neuro)"
     }
-
-protocol = get_clinical_anesthesia_protocol(
+    
+    protocol = get_clinical_anesthesia_protocol(
     dept=selected_dept,
     proc=selected_proc,
     age=age,
@@ -341,16 +341,16 @@ protocol = get_clinical_anesthesia_protocol(
     low_plt=platelets_low,
     emergency=is_emergency,
     high_risk=severe_cardiac_resp
-)
-
-st.subheader(f"🩺 Clinical Anesthesia Plan: {selected_dept} — {selected_proc}")
-st.success(f"**Recommended Technique:** {protocol['technique']}")
-st.info(f"**Clinical Rationale:** {protocol['reason']}")
-
-col_p1, col_p2, col_p3 = st.columns(3)
-col_p1.metric("Anatomical Space / Route", protocol["space"])
-col_p2.metric("Needle / Access Gauge", protocol["needle"])
-col_p3.write(f"**Protocol Drug & Dosage:**\n{protocol['drug_dose']}")
+    )
+    
+    st.subheader(f"🩺 Clinical Anesthesia Plan: {selected_dept} — {selected_proc}")
+    st.success(f"**Recommended Technique:** {protocol['technique']}")
+    st.info(f"**Clinical Rationale:** {protocol['reason']}")
+    
+    col_p1, col_p2, col_p3 = st.columns(3)
+    col_p1.metric("Anatomical Space / Route", protocol["space"])
+    col_p2.metric("Needle / Access Gauge", protocol["needle"])
+    col_p3.write(f"**Protocol Drug & Dosage:**\n{protocol['drug_dose']}")
    
 
             surgery_duration_min = st.slider("Expected Duration (mins)", 30, 420, int(matched_row['surgery_duration_min']), step=10)
