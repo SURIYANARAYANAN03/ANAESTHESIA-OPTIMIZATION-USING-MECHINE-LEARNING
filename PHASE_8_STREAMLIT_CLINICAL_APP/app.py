@@ -457,8 +457,8 @@ if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", 
 
 
             with tab2:
-                st.subheader("📈 Real-Time Intra-Operative Vitals & Clinical Event Timeline")
-                selected_pt = st.selectbox("Select Patient Case ID to Inspect Intra-Op Monitor:", df_master['patient_id'].head(250))
+        st.subheader("📈 Real-Time Intra-Operative Vitals & Clinical Event Timeline")
+        selected_pt = st.selectbox("Select Patient Case ID to Inspect Intra-Op Monitor:", df_master['patient_id'].head(250))
 
         pt_info = df_master[df_master['patient_id'] == selected_pt].iloc[0]
         pt_time = df_timeline[df_timeline['patient_id'] == selected_pt].copy()
