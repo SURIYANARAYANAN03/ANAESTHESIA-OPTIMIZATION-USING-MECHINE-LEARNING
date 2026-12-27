@@ -15,7 +15,7 @@ This project is structured into eight progressive phases :
 
 * **📁 Phase 1 :** Data Architecture, HIPAA Privacy & Project Blueprint (SNUH VitalDB Architecture)
 
-* **📁 Phase 2 :** Perioperative Data Wrangling & Exploratory Data Analysis (Data Processing & Physiological Profiling)
+* **📁 Phase 2 :** Perioperative Data Wrangling & Exploratory Data Analysis (pythan, pandas & Physiological Profiling)
   
 * **📁 Phase 3 :** Inferential Statistics & Clinical Hypothesis Testing (Hemodynamic & ASA Risk Validation)
  
