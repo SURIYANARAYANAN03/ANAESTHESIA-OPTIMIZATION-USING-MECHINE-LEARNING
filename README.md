@@ -1,4 +1,4 @@
-  # ANAESTHESIA-OPTIMIZATION-USING-MACHINE-LEARNING :
+  # ANESTHESIA-OPTIMIZATION-USING-MACHINE-LEARNING :
   ---
 
  🩺 End-to-End Clinical AI & Perioperative Anesthesia Optimization | Powered by SNUH VitalDB (6,000 Cases), Python, SQL, Tableau, Multi-Output XGBoost (99.67% Accuracy), and a Live Streamlit CDSS.
@@ -31,6 +31,6 @@ This project is structured into eight progressive phases :
 
   ---
 ### ### 👨‍💻 Created & Engineered by :
-🔗 [LinkedIn Profile](linkedin.com/in/suriya-narayanan-436239443) • 🌐 [Launch AnesthAI Live App](https://anesthai-clinical-system.streamlit.app)
+🔗 (SURIYA NARAYANAN.K)[LinkedIn Profile](linkedin.com/in/suriya-narayanan-436239443) • 🌐 [Launch AnesthAI Live App](https://anesthai-clinical-system.streamlit.app)
 
 > **Note:** *Built as a clinical data science research & portfolio showcase utilizing the SNUH VitalDB dataset.*
