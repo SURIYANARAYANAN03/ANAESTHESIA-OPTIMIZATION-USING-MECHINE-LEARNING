@@ -256,6 +256,16 @@ else:
             r4.metric("PONV Risk", "HIGH" if c_out['ponv_risk'] == '1' else "LOW")
             r5.metric("Delayed Emergence", "HIGH" if c_out['delayed_emergence_risk'] == '1' else "LOW")
             r6.metric("ICU Shift Needed", "YES" if c_out['icu_shift_needed'] == '1' else "NO")
+            import random
+            st.divider()
+            st.subheader("📝 Anesthesiologist Clinical Notes & De-Identified Case Export")
+            if "case_code" not in st.session_state:
+                st.session_state.case_code = f"CASE-{random.randint(10000, 99999)}"
+            doc_notes = st.text_area("✍️ Anesthesiologist Clinical Notes (No Patient Identifiers)", "Difficult airway cart checked. Standard ASA monitoring applied.")
+            full_df = pd.DataFrame(list({**c_out, **n_out}.items()), columns=["Clinical_Parameter", "AI_Recommendation"])
+            full_df.loc[len(full_df)] = ["De_Identified_Case_Code", st.session_state.case_code]
+            full_df.loc[len(full_df)] = ["Anesthesiologist_Notes", doc_notes]
+            st.download_button("📥 Download De-Identified Anesthesia Report (CSV)", full_df.to_csv(index=False).encode("utf-8"), f"{st.session_state.case_code}_AnesthAI_Report.csv", "text/csv", use_container_width=True)
 
     with tab2:
         st.subheader("📈 Real-Time Intra-Operative Vitals & Clinical Event Timeline")
