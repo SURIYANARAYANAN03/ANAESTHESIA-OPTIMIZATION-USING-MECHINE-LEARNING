@@ -265,7 +265,7 @@ with tab2:
     pt_df = df_timeline[df_timeline["patient_id"] == selected_pt].copy()
 
     st.info(f"**Patient:** {selected_pt} | **Age:** {pt_info['age']} | **Sex:** {pt_info['sex']} | **Surgery:** {pt_info['surgery_name']}")
-        chart_cols = ["intrao_sbp", "mean_arterial_pressure", "intrao_hr", "intrao_spo2", "bis_index"]
+    chart_cols = ["intrao_sbp", "mean_arterial_pressure", "intrao_hr", "intrao_spo2", "bis_index"]
     available_cols = [c for c in chart_cols if c in pt_df.columns]
 
     if "time_min" in pt_df.columns and available_cols:
