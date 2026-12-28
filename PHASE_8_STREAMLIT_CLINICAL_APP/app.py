@@ -169,15 +169,27 @@ else:
             st.markdown("**🔪 Surgery, Airway & History**")
             asa_status = st.selectbox("ASA Physical Status", [1, 2, 3, 4], index=1)
             is_emergency = st.selectbox("Case Priority", [0, 1], format_func=lambda x: "Emergency (1)" if x == 1 else "Elective (0)")
-            surgery_type = st.selectbox("Surgery Specialty", sorted(df_master['surgery_type'].unique()))
-            surg_subset = df_master[df_master['surgery_type'] == surgery_type]
-            surgery_name = st.selectbox("Surgery Name", sorted(surg_subset['surgery_name'].unique()))
-
-            matched_row = surg_subset[surg_subset['surgery_name'] == surgery_name].iloc[0]
-            all_sites = sorted(df_master['surgical_site'].unique())
-            all_pos = sorted(df_master['patient_position'].unique())
-            surgical_site = st.selectbox("Surgical Site", all_sites, index=all_sites.index(matched_row['surgical_site']))
-            patient_position = st.selectbox("Position", all_pos, index=all_pos.index(matched_row['patient_position']))
+            SURGERY_CATALOG = {
+                "General Surgery": ["Appendectomy", "Hernia Repair", "Laparoscopic Cholecystectomy", "Exploratory Laparotomy", "Thyroid / Breast Surgery", "Hemorrhoidectomy / Fistulectomy"],
+                "Cardiothoracic Surgery": ["CABG", "Valve Replacement (MVR/AVR)", "ASD / VSD Closure", "Lobectomy / Thoracotomy (VATS)", "Pericardiectomy"],
+                "Neurosurgery": ["Craniotomy (Brain Tumor)", "Lumbar Laminectomy / Discectomy", "Cervical Spine Fixation", "VP Shunt", "Aneurysm Clipping"],
+                "Orthopedics": ["Total Knee Replacement (TKR)", "Total Hip Replacement (THR)", "Femur / Tibia Fracture Fixation (ORIF)", "Upper Limb ORIF (Brachial Block)", "Knee / Shoulder Arthroscopy", "Lumbar Discectomy"],
+                "Endocrine Surgery": ["Thyroidectomy", "Parathyroidectomy", "Adrenalectomy", "Pancreaticoduodenectomy (Whipple)"],
+                "Obstetrics & Gynecology (OB/GYN)": ["LSCS (Cesarean Section)", "Total Abdominal Hysterectomy (TAH)", "Laparoscopic Hysterectomy (TLH)", "Myomectomy", "Ovarian Cystectomy", "D&C / Hysteroscopy"],
+                "Urology": ["TURP (Prostate)", "PCNL / URS (Kidney Stones)", "Radical Nephrectomy", "Radical Cystectomy", "Renal Transplant", "Hypospadias / Urethroplasty"],
+                "ENT & Maxillofacial": ["Tonsillectomy / Adenoidectomy", "Septoplasty / Rhinoplasty", "Mastoidectomy / Tympanoplasty", "FESS (Sinus Surgery)", "Tracheostomy", "Mandibular / Maxillary Fracture Fixation"],
+                "Plastic & Reconstructive": ["Skin Grafting (SSG)", "Burn Debridement", "Cleft Lip & Palate Repair", "Microvascular Free Flap", "Tendon / Nerve Repair"],
+                "Pediatrics": ["Pediatric Herniotomy", "Circumcision", "Pyloromyotomy", "Pediatric Tonsillectomy", "Orchidopexy", "Congenital Diaphragmatic Hernia"],
+                "Vascular Surgery": ["AV Fistula Creation (Local/Block)", "Carotid Endarterectomy", "Abdominal Aortic Aneurysm (AAA) Repair", "Femoral-Popliteal Bypass", "Varicose Vein Stripping"],
+                "Trauma & Emergency": ["Trauma Exploratory Laparotomy", "Emergency Craniotomy (EDH/SDH)", "Damage Control Orthopedics", "Emergency Thoracotomy"],
+                "NORA (Non-OR Anesthesia)": ["ECT (Electroconvulsive Therapy - TIVA)", "ERCP / Therapeutic Endoscopy", "Pediatric MRI / CT Sedation", "Cardiac Catheterization / Angioplasty"]
+            }
+            selected_dept = st.selectbox("Select Surgical Department", list(SURGERY_CATALOG.keys()))
+            selected_proc = st.selectbox("Select Surgical Procedure", SURGERY_CATALOG[selected_dept])
+            surgery_type = "CABG" if selected_dept in ["Cardiothoracic Surgery", "Neurosurgery", "Trauma & Emergency"] else ("Hernia Repair" if selected_dept in ["Orthopedics", "Obstetrics & Gynecology (OB/GYN)", "Urology", "Vascular Surgery"] else "Appendectomy")
+            surgery_name = selected_proc
+            surgical_site = st.selectbox("Surgical Site", sorted(df_master['surgical_site'].unique()))
+            patient_position = st.selectbox("Position", sorted(df_master['patient_position'].unique()))
 
             surgery_duration_min = st.slider("Expected Duration (mins)", 30, 420, int(matched_row['surgery_duration_min']), step=10)
             mallampati_score = st.selectbox("Mallampati Score", [1, 2, 3, 4])
@@ -208,7 +220,7 @@ else:
                 X_in = pd.get_dummies(user_df, drop_first=True).reindex(columns=feature_cols, fill_value=0)
                 c_out = dict(zip(cat_targets, encoder.inverse_transform(xgb_clf.predict(X_in))[0]))
                 n_out = {k: round(float(v), 2) for k, v in zip(num_targets, xgb_reg.predict(X_in)[0])}
-
+                n_out = {k: max(0.0, v) for k, v in n_out.items()}
             if prev_drug == "Anticoagulants" or platelet_count < 80000:
                 st.error("🚨 **CONTRAINDICATION ALERT:** Anticoagulants / Platelets < 80,000 detected! Avoid Spinal/Epidural Neuraxial Block.")
             if drug_allergy == "Eggs/Soy" and c_out['primary_induction_drug'] == "Propofol":
@@ -217,6 +229,38 @@ else:
                 st.error("🚨 **BRONCHOSPASM ALERT:** Avoid Thiopentone in Asthmatic patient! Use Propofol or Ketamine.")
 
             st.success(f"### 🎯 Recommended Anesthesia Technique: **{c_out['anesthesia_type']}**")
+            def get_clinical_anesthesia_protocol(dept, proc, age, weight, duration_hrs, low_plt, emergency, high_risk):
+                if dept == "Pediatrics" or age < 16:
+                    caudal_vol = round(min(weight * 0.75, 20.0), 1)
+                    return {"technique": "General Anesthesia (GA) + Caudal Epidural Block", "reason": "Pediatric airway control & multimodal perioperative analgesia.", "drug_dose": f"Induction: Propofol 2-3 mg/kg or Sevoflurane | Caudal: 0.25% Bupivacaine {caudal_vol} mL (0.5-1.0 mL/kg, Max 20 mL).", "space": "Sacral Hiatus (for Caudal Analgesia)", "needle": "22G / 24G Short-Bevel Caudal Needle or IV Cannula"}
+                if dept == "NORA (Non-OR Anesthesia)" or "TIVA" in proc:
+                    return {"technique": "Total Intravenous Anesthesia (TIVA) / Monitored Anesthesia Care (MAC)", "reason": "Rapid emergence, minimal airway irritation, and non-OR procedural flexibility.", "drug_dose": "Propofol Target-Controlled Infusion (TCI) / Bolus 1-2 mg/kg + Fentanyl 1-2 mcg/kg (Add Succinylcholine 0.5-1 mg/kg for ECT).", "space": "Not Applicable (Intravenous Route)", "needle": "18G / 20G Peripheral IV Cannula"}
+                if proc == "LSCS (Cesarean Section)":
+                    if low_plt or emergency:
+                        return {"technique": "General Anesthesia (Rapid Sequence Induction - RSI)", "reason": "Neuraxial block contraindicated due to Thrombocytopenia (<75k) / Anticoagulants or Emergency Fetal Distress.", "drug_dose": "Propofol 2 mg/kg + Succinylcholine 1.5 mg/kg (RSI) + Left Uterine Displacement.", "space": "Not Applicable (Airway Secured with ETT)", "needle": "18G Wide-Bore IV Cannula (x2)"}
+                    else:
+                        return {"technique": "Spinal Anesthesia (Subarachnoid Block)", "reason": "Gold standard for LSCS; avoids neonatal drug depression and maternal airway risks.", "drug_dose": "0.5% Bupivacaine (Heavy) 1.8 - 2.2 mL (9 - 11 mg) + Fentanyl 10-15 mcg.", "space": "L3-L4 or L4-L5 Intervertebral Space (with 15° Left Lateral Tilt)", "needle": "25G / 26G / 27G Whitacre (Pencil-Point) or Quincke Spinal Needle"}
+                if "Upper Limb" in proc or "AV Fistula" in proc:
+                    return {"technique": "Regional Nerve Block (Brachial Plexus Block - Ultrasound Guided)", "reason": "Site-specific anesthesia; avoids General Anesthesia risks in comorbid patients.", "drug_dose": "0.5% Ropivacaine or 0.5% Bupivacaine: 15 - 25 mL (Max safe dose: Bupivacaine 2 mg/kg).", "space": "Supraclavicular / Infraclavicular / Axillary Brachial Plexus Sheath", "needle": "22G 50mm Insulated Echogenic Nerve Block Needle"}
+                lower_body_depts = ["Orthopedics", "Obstetrics & Gynecology (OB/GYN)", "Urology", "Vascular Surgery"]
+                lower_body_general = ["Hernia Repair", "Appendectomy", "Hemorrhoidectomy / Fistulectomy"]
+                if (dept in lower_body_depts or proc in lower_body_general) and "Laparoscopic" not in proc and "Carotid" not in proc and "AAA" not in proc:
+                    if low_plt or emergency:
+                        return {"technique": "General Anesthesia (GA)", "reason": "Spinal/Epidural contraindicated due to coagulopathy, low platelets, or hemodynamic instability.", "drug_dose": "Standard Weight-Adjusted GA Protocol (See ML Model Prediction Below).", "space": "Not Applicable (Endotracheal Intubation / LMA)", "needle": "18G / 20G IV Cannula"}
+                    elif duration_hrs > 2.5 or proc in ["Total Knee Replacement (TKR)", "Total Hip Replacement (THR)", "Total Abdominal Hysterectomy (TAH)"]:
+                        return {"technique": "Combined Spinal-Epidural (CSE) or Lumbar Epidural Anesthesia", "reason": "Lower-body anatomical site with extended surgical duration requiring continuous anesthesia & post-op analgesia.", "drug_dose": "Test Dose: 3 mL of 1.5% Lignocaine + Adrenaline (1:200,000) | Loading: 0.5% Bupivacaine / 0.75% Ropivacaine 10-16 mL.", "space": "L2-L3 or L3-L4 Intervertebral Space", "needle": "16G / 18G Tuohy Epidural Needle + 20G Epidural Catheter (27G Spinal Needle for CSE)"}
+                    else:
+                        return {"technique": "Spinal Anesthesia (Subarachnoid Block)", "reason": "Optimal for lower-abdomen, pelvic, urological, and lower-limb procedures (< 2.5 hrs).", "drug_dose": "0.5% Bupivacaine (Heavy): 2.5 - 3.5 mL (12.5 - 17.5 mg) + Fentanyl 15-25 mcg.", "space": "L3-L4 or L4-L5 Intervertebral Space", "needle": "25G / 26G / 27G Quincke or Whitacre Spinal Needle"}
+                return {"technique": "General Anesthesia (GA) with Controlled Ventilation", "reason": "Anatomical site (Head/Neck/Thorax/Upper Abdomen/Laparoscopy) requires secured airway and muscle relaxation.", "drug_dose": "Standard Weight-Adjusted GA Protocol (See ML Model Prediction Below).", "space": "Not Applicable (Endotracheal Tube - ETT)", "needle": "18G / 20G IV Cannula (+ Arterial Line if Major/Cardiac/Neuro)"}
+
+            protocol = get_clinical_anesthesia_protocol(selected_dept, selected_proc, age, weight_kg, round(surgery_duration_min / 60.0, 2), (platelet_count < 80000 or prev_drug == "Anticoagulants"), (is_emergency == 1), (comorbidities in ["Cardiac", "Asthma"] or asa_status >= 3))
+            st.subheader(f"🩺 Clinical Anesthesia Plan: {selected_dept} — {selected_proc}")
+            st.success(f"**Recommended Technique:** {protocol['technique']}")
+            st.info(f"**Clinical Rationale:** {protocol['reason']}")
+            col_p1, col_p2, col_p3 = st.columns(3)
+            col_p1.metric("Anatomical Space / Route", protocol["space"])
+            col_p2.metric("Needle / Access Gauge", protocol["needle"])
+            col_p3.write(f"**Protocol Drug & Dosage:**\n{protocol['drug_dose']}")
 
             if c_out['spinal_drug'] != 'None':
                 prim_drug, prim_dose = c_out['spinal_drug'], f"{n_out['spinal_dose_mg']} mg (Spinal)"
