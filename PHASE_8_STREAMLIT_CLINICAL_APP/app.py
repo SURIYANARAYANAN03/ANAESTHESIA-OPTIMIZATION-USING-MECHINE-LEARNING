@@ -256,6 +256,19 @@ else:
             r4.metric("PONV Risk", "HIGH" if c_out['ponv_risk'] == '1' else "LOW")
             r5.metric("Delayed Emergence", "HIGH" if c_out['delayed_emergence_risk'] == '1' else "LOW")
             r6.metric("ICU Shift Needed", "YES" if c_out['icu_shift_needed'] == '1' else "NO")
+            st.subheader("🫁 Airway, ETT Tube & Fluid Protocol")
+            a1, a2, a3, a4, a5 = st.columns(5)
+            a1.metric("Airway Equipment", str(c_out.get('airway_equipment', 'Standard')))
+            a2.metric("ETT Size", f"{n_out.get('ett_size_mm', 7.5)} mm")
+            a3.metric("ETT Depth", f"{n_out.get('ett_depth_cm', 21.0)} cm")
+            a4.metric("Maint. Fluid", f"{n_out.get('fluid_req_ml_hr', 100)} mL/hr")
+            a5.metric("NPO Deficit", f"{n_out.get('npo_deficit_ml', 500)} mL")
+
+            with st.expander("📊 View All 47 Predicted Clinical Parameters (Complete Report)"):
+                all_preds = {**c_out, **n_out}
+                full_table_df = pd.DataFrame(list(all_preds.items()), columns=["Clinical Parameter", "AI Predicted Value"])
+                st.dataframe(full_table_df, use_container_width=True, hide_index=True)
+
             import random
             st.divider()
             st.subheader("📝 Anesthesiologist Clinical Notes & De-Identified Case Export")
