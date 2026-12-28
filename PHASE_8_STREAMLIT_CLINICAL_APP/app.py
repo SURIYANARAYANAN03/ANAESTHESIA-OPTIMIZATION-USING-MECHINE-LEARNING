@@ -13,7 +13,7 @@ def load_assets():
     df_mast = pd.read_csv(os.path.join(base_dir, "master_anesthesia_dataset_84cols.csv"), keep_default_na=False)
     return ml_data, df_time, df_mast
 
-st.set_page_config(page_title="AnesthAI Clinical System", page_icon=os.path.join(os.path.dirname(os.path.abspath(__file__)), "AnesthAI_icon.png", layout="wide")
+st.set_page_config(page_title="AnesthAI Clinical System", page_icon=os.path.join(os.path.dirname(os.path.abspath(__file__)), "AnesthAI_icon.png"), layout="wide")
 
 if "started" not in st.session_state:
     st.session_state.started = False
