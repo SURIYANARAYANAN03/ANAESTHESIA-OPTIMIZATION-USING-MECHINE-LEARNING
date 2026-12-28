@@ -145,7 +145,12 @@ else:
             bmi = round(weight_kg / ((height_cm / 100.0) ** 2), 1)
             st.caption(f"Calculated BMI: **{bmi} kg/m²**")
             fasting_hours = st.slider("Fasting Hours (NPO)", 2, 16, 8)
-
+            ecg_status = st.selectbox("ECG Status", ["Normal", "Abnormal"])
+            ecg_abn = "None" if ecg_status == "Normal" else st.selectbox("ECG Finding", ["ST-T Changes", "LVH", "Atrial Fibrillation", "Sinus Bradycardia"])
+            comorbidities = st.selectbox("Comorbidities", ["None", "HTN", "Diabetes", "Asthma", "Cardiac", "Thyroid"])
+            drug_allergy = st.selectbox("Known Drug Allergy", ["None", "Penicillin", "Eggs/Soy", "Lignocaine_Allergy", "Sulfa"])
+            prev_surg = st.selectbox("Previous Surgery", ["None", "Appendicectomy", "C-Section", "PONV", "Laparoscopy"])
+            prev_drug = st.selectbox("Current Medications", ["None", "Antihypertensives", "Metformin", "Anticoagulants", "Inhalers"])
         with c2:
             st.markdown("**💓 Vitals & Lab Parameters**")
             preop_sbp = st.number_input("Pre-Op SBP (mmHg)", 70, 220, 120)
@@ -179,12 +184,7 @@ else:
             tmd_cm = st.number_input("Thyromental Distance (cm)", 4.0, 9.0, 6.8)
             neck_circ_cm = st.number_input("Neck Circumference (cm)", 25.0, 55.0, 37.0)
             mets_score = st.slider("METs Functional Capacity", 1, 10, 6)
-            ecg_status = st.selectbox("ECG Status", ["Normal", "Abnormal"])
-            ecg_abn = "None" if ecg_status == "Normal" else st.selectbox("ECG Finding", ["ST-T Changes", "LVH", "Atrial Fibrillation", "Sinus Bradycardia"])
-            comorbidities = st.selectbox("Comorbidities", ["None", "HTN", "Diabetes", "Asthma", "Cardiac", "Thyroid"])
-            drug_allergy = st.selectbox("Known Drug Allergy", ["None", "Penicillin", "Eggs/Soy", "Lignocaine_Allergy", "Sulfa"])
-            prev_surg = st.selectbox("Previous Surgery", ["None", "Appendicectomy", "C-Section", "PONV", "Laparoscopy"])
-            prev_drug = st.selectbox("Current Medications", ["None", "Antihypertensives", "Metformin", "Anticoagulants", "Inhalers"])
+            
 
         st.divider()
         if st.button("⚡ Generate AI Clinical Anesthesia & Drug Plan", type="primary", use_container_width=True):
