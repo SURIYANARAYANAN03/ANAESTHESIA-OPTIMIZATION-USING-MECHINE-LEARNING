@@ -277,11 +277,9 @@ with tab2:
 
 
     st.markdown("### 5-Minute Clinical Event & Monitor Alarm Log")
-    st.dataframe(
-        pt_df[["time_min", "surgical_phase", "intrao_sbp", "intrao_dbp", "intrao_spo2", "etco2_mmhg", "bis_index", "clinical_event_mark"]],
-        hide_index=True,
-        use_container_width=True
-    )
+    log_cols = [c for c in ["time_min", "surgical_phase", "intrao_sbp", "intrao_dbp", "intrao_spo2", "etco2_mmhg", "bis_index", "clinical_event_mark"] if c in pt_df.columns]
+st.dataframe(pt_df[log_cols] if log_cols else pt_df, hide_index=True, use_container_width=True)
+
 
 with tab3:
     st.subheader("Clinical Dataset & Model Performance Overview")
