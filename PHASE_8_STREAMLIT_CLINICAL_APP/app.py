@@ -191,7 +191,7 @@ else:
             surgical_site = st.selectbox("Surgical Site", sorted(df_master['surgical_site'].unique()))
             patient_position = st.selectbox("Position", sorted(df_master['patient_position'].unique()))
 
-            surgery_duration_min = st.slider("Expected Duration (mins)", 30, 420, int(matched_row['surgery_duration_min']), step=10)
+            surgery_duration_min = st.slider("Expected Duration (mins)", 30, 420, 90, step=10)
             mallampati_score = st.selectbox("Mallampati Score", [1, 2, 3, 4])
             tmd_cm = st.number_input("Thyromental Distance (cm)", 4.0, 9.0, 6.8)
             neck_circ_cm = st.number_input("Neck Circumference (cm)", 25.0, 55.0, 37.0)
