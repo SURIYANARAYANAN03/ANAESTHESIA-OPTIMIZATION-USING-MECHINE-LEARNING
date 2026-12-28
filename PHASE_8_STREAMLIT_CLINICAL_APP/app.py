@@ -13,22 +13,18 @@ def load_assets():
     df_mast = pd.read_csv(os.path.join(base_dir, "master_anesthesia_dataset_84cols.csv"), keep_default_na=False)
     return ml_data, df_time, df_mast
 
-st.set_page_config(page_title="AnesthAI Clinical System", page_icon="🩺", layout="wide")
+st.set_page_config(page_title="AnesthAI Clinical System", page_icon=os.path.join(os.path.dirname(os.path.abspath(__file__)), "AnesthAI_icon.png", layout="wide")
 
 if "started" not in st.session_state:
     st.session_state.started = False
 
-@st.cache_resource
-def load_assets():
-    ml_data = joblib.load("anesthesia_ml_model.pkl")
-    df_time = pd.read_csv("intraop_vitals_timeline.csv")
-    df_mast = pd.read_csv("master_anesthesia_dataset_84cols.csv", keep_default_na=False)
-    return ml_data, df_time, df_mast
+
+    
 
 ml_data, df_timeline, df_master = load_assets()
 xgb_clf, xgb_reg, encoder, feature_cols, cat_targets, num_targets = ml_data
 
-with open("logo.jpg", "rb") as f:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.jpg"), "rb") as f:
     logo_b64 = base64.b64encode(f.read()).decode()
 
 st.markdown("""
@@ -123,7 +119,7 @@ else:
     st.toast("AnesthAI Clinical Engine Online!", icon="🩺")
     col1, col2 = st.columns([1, 6])
     with col1:
-        st.image("logo.jpg", width=110)
+        st.image(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.jpg"), width=110)
     with col2:
         st.title("AnesthAI Clinical Workspace")
         st.caption("HIPAA-Aligned Zero-Retention Privacy | 99.67% XGBoost Clinical Engine")
