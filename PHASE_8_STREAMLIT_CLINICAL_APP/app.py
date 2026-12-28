@@ -3,6 +3,15 @@ import time
 import joblib
 import pandas as pd
 import streamlit as st
+import os
+
+@st.cache_resource
+def load_assets():
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    ml_data = joblib.load(os.path.join(base_dir, "anesthesia_ml_model.pkl"))
+    df_time = pd.read_csv(os.path.join(base_dir, "intraop_vitals_timeline.csv"))
+    df_mast = pd.read_csv(os.path.join(base_dir, "master_anesthesia_dataset_84cols.csv"), keep_default_na=False)
+    return ml_data, df_time, df_mast
 
 st.set_page_config(page_title="AnesthAI Clinical System", page_icon="🩺", layout="wide")
 
