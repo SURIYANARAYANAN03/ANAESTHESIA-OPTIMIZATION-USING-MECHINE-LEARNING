@@ -1,0 +1,14 @@
+# 📈 PHASE 5 : EXECUTIVE CLINICAL ANALYTICS& INTERACTIVE TABLEAU DASHBOARDS
+
+### 🎯 Clinical Objective :
+Translate 6,000 perioperative records into interactive clinical intelligence dashboards for Hospital Directors, Chief Anesthesiologists, and Quality Audit teams.
+
+### 📊 Dashboard Modules :
+* **Preoperative Case Mix & ASA Distribution:** Interactive breakdown of elective vs. emergency surgeries across specialties.
+* **Hemodynamic & Airway Risk Monitor:** Visual heatmaps correlating `Mallampati Score`, `Neck Circumference`, and `Difficult Airway` incidence.
+* **Post-Op ICU Utilization & Recovery KPIs:** Tracking average recovery room stay, PONV risk rates, and vasopressor usage trends.
+
+### 🛠️ Tech Stack :
+* `Tableau Public / Desktop` 
+• `Clinical KPI Design` 
+• `Visual Clinical Storytelling`
