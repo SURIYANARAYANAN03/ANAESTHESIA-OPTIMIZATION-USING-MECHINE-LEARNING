@@ -21,7 +21,7 @@ This project is structured into eight progressive phases :
  
 * **📁 Phase 4 :** Clinical Database Engineering & Cohort Analytics (Relational SQL & Drug Stratification)
   
-* **📁 Phase 5 :** Executive Healthcare Analytics & Interactive Dashboards (Tableau Clinical Visualization)
+* **📁 Phase 5 :** Executive Clinical Analytics & Interactive Dashboards (Tableau Clinical Visualization)
 
 * **📁 Phase 6 :** Pharmacokinetic Regression & Dosage Optimization Modeling (Weight-based Induction & 4-2-1 Fluids)
 
