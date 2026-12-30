@@ -16,4 +16,4 @@
 * • `Joblib`
 * • `Streamlit Community Cloud`
 
-AnesthAI Live Clinical Decision Support System :
+AnesthAI Live Clinical Decision Support System is Ready Thanks for Visiting!***
