@@ -15,7 +15,7 @@ This project is structured into eight progressive phases :
 
 * **📁 Phase 1 :** Data Architecture, HIPAA Privacy & Project Blueprint (SNUH VitalDB Architecture)
 
-* **📁 Phase 2 :** Perioperative Data Wrangling & Exploratory Data Analysis (pythan, pandas & Physiological Profiling)
+* **📁 Phase 2 :** Preoperative Data Wrangling & Exploratory Data Analysis (python & Physiological Profiling)
   
 * **📁 Phase 3 :** Inferential Statistics & Clinical Hypothesis Testing (Hemodynamic & ASA Risk Validation)
  
@@ -23,9 +23,9 @@ This project is structured into eight progressive phases :
   
 * **📁 Phase 5 :** Executive Healthcare Analytics & Interactive Dashboards (Tableau Clinical Visualization)
 
-* **📁 Phase 6 :** Pharmacokinetic Regression & Dosage Optimization Modeling (Weight-Adjusted Induction & 4-2-1 Fluids)
+* **📁 Phase 6 :** Pharmacokinetic Regression & Dosage Optimization Modeling (Weight-based Induction & 4-2-1 Fluids)
 
-* **📁 Phase 7 :** Multi-Output Clinical Machine Learning Engine (Dual XGBoost — 99.67% Accuracy across 47 Perioperative Targets)
+* **📁 Phase 7 :** Multi-Output Clinical Machine Learning Engine (Dual XGBoost — 99.67% Accuracy across 47 Preop Targets)
 
 * **🚀 Phase 8 :** Production Deployment — AnesthAI Live Clinical Decision Support System - 👉 [AnesthAI Live Clinical Decision Support](https://anesthai-clinical-system.streamlit.app)
 
