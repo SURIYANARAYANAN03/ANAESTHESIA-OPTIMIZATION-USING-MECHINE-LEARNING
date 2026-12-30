@@ -12,6 +12,6 @@ Perform rigorous biostatistical hypothesis testing to validate relationships bet
 * • `Python`
 * • `SciPy.Stats`
 * • `Statsmodels`
-* • `Pandas` & 'numby'
-* • 'Matplotlib'
-* • 'pingouin' 
+* • `Pandas` & `numby`
+* • `Matplotlib`
+* • `pingouin`
