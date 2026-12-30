@@ -9,4 +9,8 @@ Clean, validate, and explore 6,000 preoperative surgical records to uncover phys
 * **Multivariate EDA:** Visualizing induction drug preferences, airway difficulty distribution (`Mallampati III/IV`), and fasting duration (`NPO`) patterns.
 
 ### 🛠️ Tech Stack :
-* `Python` • `Pandas` • `NumPy` • `Matplotlib` • `Seaborn`
+* • `Python`
+* • `Pandas`
+* • `NumPy`
+* • `Matplotlib`
+* • `Seaborn`
