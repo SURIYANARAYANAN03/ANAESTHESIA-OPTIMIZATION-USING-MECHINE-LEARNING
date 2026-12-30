@@ -1,4 +1,4 @@
-# 💊 PHASE 6: PHARMACOKINETIC REGRESSION & DOsage optimization modelling :
+# 💊 PHASE 6: PHARMACOKINETIC REGRESSION & DOSAGE OPTIMIZATION MODELLING :
 
 ### 🎯 Clinical Objective :
 Develop weight-adjusted pharmacokinetic regression models to predict precise intravenous induction dosages, maintenance infusion rates, and perioperative fluid requirements while preventing drug under-dosing or toxicity.
