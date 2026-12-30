@@ -3,9 +3,9 @@
 
  🩺 End-to-End Clinical AI & Perioperative Anesthesia Optimization | Powered by SNUH VitalDB (6,000 Cases), Python, SQL, Tableau, Multi-Output XGBoost (99.67% Accuracy), and a Live Streamlit CDSS.
  
- 🌐 **Live Clinical Web App :** [https://anesthai-clinical-system.streamlit.app]
+ 🌐 **Launch Live Clinical Web App :** [https://anesthai-clinical-system.streamlit.app]
 
- ---
+  ---
 
 ## 🗺️ Project Roadmap :
 
@@ -30,7 +30,7 @@ This project is structured into eight progressive phases :
 * **🚀 Phase 8 :** Production Deployment — AnesthAI Live Clinical Decision Support System - 👉 [AnesthAI Live Clinical Decision Support](https://anesthai-clinical-system.streamlit.app)
 
   ---
-### ### 👨‍💻 Created & Engineered by :
-🔗 (SURIYA NARAYANAN.K)[LinkedIn Profile](linkedin.com/in/suriya-narayanan-436239443) • 🌐 [Launch AnesthAI Live App](https://anesthai-clinical-system.streamlit.app)
+### 👨‍💻 Created & Engineered by :
+**SURIYA NARAYANAN.K** | 🔗 [LinkedIn Profile](linkedin.com/in/suriya-narayanan-436239443) • 🌐 [Launch AnesthAI Live App](https://anesthai-clinical-system.streamlit.app)
 
 > **Note:** *Built as a clinical data science research & portfolio showcase utilizing the SNUH VitalDB dataset.*
