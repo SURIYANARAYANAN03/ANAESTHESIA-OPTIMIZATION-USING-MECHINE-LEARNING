@@ -12,3 +12,6 @@ Translate 6,000 perioperative records into dynamic & interactive clinical intell
 * • `Tableau Public / Desktop` 
 * • `Clinical KPI Design` 
 * • `Dynamic Clinical Storytelling`
+
+### 🌐 Live Interactive Tableau Dashboard :
+👉 **[Explore Live AnesthAI Clinical Analytics Dashboard on Tableau Public](https://public.tableau.com/shared/SNXRGNBNW?:display_count=n&:origin=viz_share_link)**
