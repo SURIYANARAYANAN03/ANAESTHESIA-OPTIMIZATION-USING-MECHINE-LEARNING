@@ -9,6 +9,6 @@ Translate 6,000 perioperative records into dynamic & interactive clinical intell
 * **Drug Dosage optimization & Post-Op ICU KPIs:**Executive KPI cards & dose-response scattor plots tracking weight-adjusted `Propofel` dosing, aveage recovery room stay(`recovery_time_min`),post-op ICU shift rates.
 
 ### 🛠️ Tech Stack :
-* `Tableau Public / Desktop` 
-• `Clinical KPI Design` 
-• `Dynamic Clinical Storytelling`
+* • `Tableau Public / Desktop` 
+* • `Clinical KPI Design` 
+* • `Dynamic Clinical Storytelling`
